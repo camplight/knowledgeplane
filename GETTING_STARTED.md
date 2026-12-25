@@ -11,10 +11,12 @@ Welcome to KnowledgePlane! This guide will help you get started with local devel
 
 ## Quick Start (5 minutes)
 
+Install Docker with Docker Compose and start Docker before running the development stack.
+
 ### 1. Clone and Install
 
 ```bash
-git clone <repository-url>
+git clone https://github.com/camplight/knowledgeplane.git
 cd knowledgeplane
 npm run bootstrap
 ```
@@ -50,6 +52,7 @@ npm run dev
 - **MCP Server**: http://localhost:8080
 - **MCP Server (via ngrok)**: https://your-ngrok-url.ngrok.io
 - **Swagger Docs**: http://localhost:8080/docs
+- **REST API**: http://localhost:8081
 - **ArangoDB**: http://localhost:8529
 
 ## What Gets Started
@@ -59,7 +62,8 @@ When you run `npm run dev`, the following services start:
 1. **ArangoDB** (Docker) - Graph database on port 8529
 2. **MCP Server** - Fastify server on port 8080
 3. **Webapp** - Next.js application on port 3000
-4. **Background Workers** - Card consolidation and embeddings generation
+4. **REST API** - Separate HTTP API on port 8081
+5. **Background Workers** - Card consolidation and embeddings generation
 
 ## ngrok Setup (Required for OAuth)
 
@@ -109,9 +113,9 @@ See [ENV_SETUP.md](./ENV_SETUP.md) for complete environment variable documentati
 
 ### Port Already in Use
 
-If ports 3000, 8080, or 8529 are in use:
+If ports 3000, 8080, 8081, or 8529 are in use:
 - Stop conflicting services
-- Or change ports in `.env` files and `docker-compose.dev.yml`
+- Or update the affected service port and any clients that reference it. See [Development port conflicts](./DEVELOPMENT.md#port-conflicts).
 
 ### OAuth Callbacks Not Working
 
@@ -136,4 +140,3 @@ If ports 3000, 8080, or 8529 are in use:
 - Check the troubleshooting sections in [DEVELOPMENT.md](./DEVELOPMENT.md) and [DEPLOYMENT.md](./DEPLOYMENT.md)
 - Review environment variable setup in [ENV_SETUP.md](./ENV_SETUP.md)
 - See API documentation in [docs/SPEC.md](./docs/SPEC.md)
-
